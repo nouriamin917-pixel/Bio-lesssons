@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة علوم طبيعية | السنة الثانية ثانوي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a7a4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="علوم طبيعية">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root {
+  --bg: #f0faf4;
+  --bg2: #e8f5ed;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --green: #1a7a4a;
+  --green2: #2dbd6e;
+  --green3: #7de8a8;
+  --teal: #0d9488;
+  --blue: #1e40af;
+  --gold: #b45309;
+  --red: #b91c1c;
+  --text: #1a2e1e;
+  --text-dim: #4b7a5e;
+  --border: rgba(45,189,110,0.18);
+  --shadow: 0 4px 24px rgba(26,122,74,0.10);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== ANIMATED BIO BACKGROUND ===== */
+.bio-bg {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.bio-bg circle { fill: none; stroke: var(--green); opacity: 0.06; }
+.bio-bg .dna { animation: dnaFloat 20s linear infinite; }
+.bio-bg .dna2 { animation: dnaFloat 28s linear infinite reverse; }
+@keyframes dnaFloat {
+  from { transform: translateY(100vh) rotate(0deg); }
+  to   { transform: translateY(-200px) rotate(720deg); }
+}
+.helix {
+  position: absolute; width: 60px; opacity: 0.07;
+  animation: helixAnim 15s ease-in-out infinite;
+}
+@keyframes helixAnim {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, #0d3320 0%, #1a7a4a 60%, #0d9488 100%);
+  color: #fff;
+  padding: 0;
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 4px 20px rgba(13,51,32,0.3);
+}
+.header-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 30px; gap: 16px; flex-wrap: wrap;
+}
+.logo-wrap { display: flex; align-items: center; gap: 14px; }
+.logo-icon {
+  width: 52px; height: 52px; border-radius: 16px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+}
+.logo-text h1 {
+  font-family: 'Amiri', serif;
+  font-size: 1.35rem; font-weight: 700;
+  line-height: 1.2;
+}
+.logo-text p { font-size: 0.78rem; opacity: 0.75; }
+
+/* Global score */
+.global-score {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 99px;
+  padding: 8px 18px; font-size: 0.85rem;
+}
+.score-ring {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 0.8rem;
+  background: rgba(255,255,255,0.1);
+  transition: all 0.5s;
+}
+
+/* Unit nav */
+.unit-nav {
+  display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.1);
+  overflow-x: auto; scrollbar-width: none;
+}
+.unit-nav-btn {
+  padding: 12px 24px;
+  background: transparent;
+  border: none; color: rgba(255,255,255,0.65);
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem;
+  white-space: nowrap;
+  transition: all 0.25s;
+  border-bottom: 3px solid transparent;
+  display: flex; align-items: center; gap: 8px;
+}
+.unit-nav-btn:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.unit-nav-btn.active {
+  color: #fff;
+  border-bottom-color: var(--green3);
+  background: rgba(255,255,255,0.1);
+}
+
+/* ===== MAIN LAYOUT ===== */
+main { position: relative; z-index: 1; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== UNIT SECTION ===== */
+.unit-section {
+  display: none;
+  padding: 40px 0 60px;
+  animation: fadeIn 0.4s ease;
+}
+.unit-section.active { display: block; }
+
+@keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+
+/* Unit Hero */
+.unit-hero {
+  border-radius: 24px;
+  padding: 36px 40px;
+  margin-bottom: 32px;
+  position: relative; overflow: hidden;
+  color: #fff;
+}
+.unit-hero::before {
+  content:''; position:absolute; inset:0; opacity:0.08;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.unit-hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 99px;
+  padding: 4px 16px; font-size: 0.78rem;
+  margin-bottom: 12px;
+}
+.unit-hero h2 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700; margin-bottom: 10px; line-height: 1.3;
+}
+.unit-hero p { opacity: 0.85; font-size: 0.92rem; max-width: 550px; line-height: 1.7; }
+.hero-icon {
+  position: absolute; left: 36px; top: 50%; transform: translateY(-50%);
+  font-size: 7rem; opacity: 0.12;
+}
+
+/* ===== TABS INSIDE UNIT ===== */
+.inner-tabs {
+  display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap;
+}
+.inner-tab {
+  padding: 9px 22px; border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim); cursor: pointer;
+  font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem;
+  transition: all 0.22s;
+}
+.inner-tab:hover { border-color: var(--green); color: var(--green); }
+.inner-tab.active {
+  background: var(--green); color: #fff; border-color: var(--green);
+  box-shadow: 0 4px 14px rgba(26,122,74,0.25);
+}
+
+/* ===== CONTENT PANELS ===== */
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+/* ===== LESSON CONTENT ===== */
+.lesson-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-bottom: 24px;
+}
+@media(max-width:700px){ .lesson-grid { grid-template-columns: 1fr; } }
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(26,122,74,0.15); }
+.info-card-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+.info-card-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.info-card h3 { font-size: 1rem; font-weight: 700; color: var(--green); }
+.info-card ul { list-style: none; }
+.info-card ul li {
+  padding: 7px 0; font-size: 0.875rem;
+  border-bottom: 1px dashed rgba(45,189,110,0.15);
+  color: var(--text); line-height: 1.6;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.info-card ul li:last-child { border-bottom: none; }
+.info-card ul li::before {
+  content: '●'; color: var(--green2); font-size: 0.5rem; margin-top: 6px; flex-shrink: 0;
+}
+.info-card p { font-size: 0.875rem; line-height: 1.8; color: var(--text); }
+
+/* Comparison table */
+.compare-wrap { overflow-x: auto; }
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.875rem; border-radius: 12px; overflow: hidden;
+}
+.compare-table th {
+  padding: 12px 16px; text-align: right; font-weight: 700; font-size: 0.82rem;
+}
+.compare-table td {
+  padding: 11px 16px; border-bottom: 1px solid var(--border); line-height: 1.6;
+  vertical-align: top;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:nth-child(even) td { background: rgba(45,189,110,0.04); }
+.th-feature { background: var(--green); color: #fff; }
+.th-opt { background: var(--teal); color: #fff; }
+.th-opt2 { background: #0f766e; color: #fff; }
+
+/* Key concept boxes */
+.key-concepts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.concept-box {
+  background: linear-gradient(135deg, rgba(26,122,74,0.08), rgba(13,148,136,0.05));
+  border: 1px solid rgba(26,122,74,0.2);
+  border-right: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 14px 18px;
+  flex: 1; min-width: 200px;
+}
+.concept-box .label { font-size: 0.72rem; font-weight: 700; color: var(--green); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.concept-box .val { font-size: 0.9rem; font-weight: 700; }
+.concept-box .desc { font-size: 0.8rem; color: var(--text-dim); margin-top: 3px; line-height: 1.5; }
+
+/* diagram cell */
+.diagram-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px; text-align: center;
+  box-shadow: var(--shadow);
+}
+.diagram-cell h3 { font-size: 0.95rem; font-weight: 700; color: var(--green); margin-bottom: 16px; }
+
+/* SVG diagrams */
+svg { max-width: 100%; }
+
+/* ===== FLASHCARDS ===== */
+.fc-wrap {
+  background: var(--surface); border-radius: 18px; padding: 28px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.fc-title { font-weight: 700; color: var(--green); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.flashcard-3d {
+  perspective: 1000px; height: 170px; cursor: pointer; margin-bottom: 14px;
+  user-select: none;
+}
+.fc-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform 0.55s ease;
+}
+.flashcard-3d.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0;
+  border-radius: 14px; padding: 20px 24px;
+  display: flex; flex-direction: column; justify-content: center;
+  backface-visibility: hidden; border: 1px solid var(--border);
+}
+.fc-front { background: linear-gradient(135deg, #f0faf4, #e2f5ea); }
+.fc-back {
+  background: linear-gradient(135deg, #0d3320, #1a7a4a);
+  color: #fff; transform: rotateY(180deg);
+}
+.fc-hint { font-size: 0.7rem; color: var(--text-dim); margin-bottom: 8px; }
+.fc-back .fc-hint { color: rgba(255,255,255,0.6); }
+.fc-q { font-size: 0.95rem; font-weight: 700; line-height: 1.6; }
+.fc-a { font-size: 0.88rem; line-height: 1.7; color: #a7f3c0; }
+.fc-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.fc-btn {
+  padding: 8px 20px; border-radius: 99px;
+  border: 2px solid var(--border); background: transparent;
+  color: var(--green); cursor: pointer;
+  font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.83rem;
+  transition: all 0.2s;
+}
+.fc-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.fc-count { font-size: 0.83rem; color: var(--text-dim); font-weight: 600; }
+
+/* ===== QUIZ ===== */
+.quiz-wrap {
+  background: var(--surface); border-radius: 18px; padding: 28px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.quiz-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.quiz-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--green); }
+.quiz-meta { font-size: 0.8rem; color: var(--text-dim); }
+
+.q-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px; margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+.q-card.answered { border-color: rgba(45,189,110,0.4); }
+.q-num { font-size: 0.72rem; font-weight: 700; color: var(--green); letter-spacing: 1px; margin-bottom: 8px; }
+.q-text { font-size: 0.92rem; font-weight: 700; line-height: 1.65; margin-bottom: 14px; }
+.q-opts { display: flex; flex-direction: column; gap: 8px; }
+.q-opt {
+  padding: 11px 16px; border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface); cursor: pointer;
+  font-family: 'Cairo', sans-serif; font-size: 0.87rem;
+  text-align: right; transition: all 0.2s;
+  display: flex; align-items: center; gap: 10px;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--green); background: rgba(45,189,110,0.05); }
+.q-opt.selected { border-color: var(--blue); background: rgba(30,64,175,0.06); }
+.q-opt.correct { border-color: #16a34a !important; background: rgba(22,163,74,0.1) !important; color: #15803d; font-weight: 700; }
+.q-opt.wrong { border-color: #dc2626 !important; background: rgba(220,38,38,0.08) !important; color: #b91c1c; }
+.q-opt-letter {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+  transition: all 0.2s;
+}
+.q-opt.selected .q-opt-letter { background: var(--blue); color: #fff; }
+.q-opt.correct .q-opt-letter { background: #16a34a; color: #fff; }
+.q-opt.wrong .q-opt-letter { background: #dc2626; color: #fff; }
+
+.explain-box {
+  margin-top: 12px; padding: 12px 16px;
+  background: rgba(45,189,110,0.08); border-right: 4px solid var(--green);
+  border-radius: 8px; font-size: 0.83rem; color: var(--text); line-height: 1.6;
+  display: none;
+}
+.explain-box.show { display: block; }
+
+.quiz-submit {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--green), var(--teal));
+  color: #fff; border: none; border-radius: 12px;
+  font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700;
+  cursor: pointer; margin-top: 8px;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 4px 14px rgba(26,122,74,0.3);
+}
+.quiz-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+.quiz-submit:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+/* Result box */
+.result-box {
+  text-align: center; padding: 32px; margin-top: 20px;
+  background: linear-gradient(135deg, #0d3320, #1a7a4a);
+  border-radius: 16px; color: #fff; display: none;
+}
+.result-box.show { display: block; animation: fadeIn 0.4s ease; }
+.result-big { font-size: 3.5rem; font-weight: 900; font-family: 'Amiri', serif; }
+.result-label { font-size: 1rem; opacity: 0.8; margin-bottom: 8px; }
+.result-msg { font-size: 0.92rem; opacity: 0.85; margin: 8px 0 20px; line-height: 1.6; }
+.result-stars { font-size: 1.8rem; margin-bottom: 10px; }
+.retry-btn {
+  padding: 10px 28px; border-radius: 99px;
+  background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3);
+  color: #fff; cursor: pointer;
+  font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.retry-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* ===== CELL DIAGRAMS ===== */
+.microscope-compare {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin: 20px 0;
+}
+@media(max-width:600px){ .microscope-compare{ grid-template-columns:1fr; } }
+
+.micro-card {
+  border-radius: 16px; padding: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+.micro-card h4 { font-weight: 700; color: var(--green); margin-bottom: 14px; font-size: 0.95rem; text-align: center; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center; padding: 28px;
+  color: var(--text-dim); font-size: 0.78rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 99px;
+  font-size: 0.7rem; font-weight: 700;
+}
+.badge-green { background: rgba(22,163,74,0.12); color: #15803d; }
+.badge-blue { background: rgba(30,64,175,0.1); color: #1d4ed8; }
+
+.full-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.full-card h3 { font-size: 1rem; font-weight: 700; color: var(--green); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.full-card p { font-size: 0.875rem; line-height: 1.9; color: var(--text); }
+.full-card p + p { margin-top: 10px; }
+
+.step-list { list-style: none; counter-reset: steps; }
+.step-list li {
+  counter-increment: steps;
+  padding: 10px 0 10px 50px; position: relative;
+  font-size: 0.875rem; line-height: 1.7; border-bottom: 1px dashed var(--border);
+}
+.step-list li:last-child { border-bottom: none; }
+.step-list li::before {
+  content: counter(steps);
+  position: absolute; left: 10px; top: 10px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--green); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 900;
+}
+</style>
+</head>
+<body>
+
+<div class="bio-bg">
+  <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <circle class="dna" cx="10%" cy="110%" r="40"/>
+    <circle class="dna2" cx="80%" cy="110%" r="30"/>
+    <circle class="dna" cx="50%" cy="110%" r="25" style="animation-delay:-7s"/>
+    <circle class="dna2" cx="30%" cy="110%" r="50" style="animation-delay:-12s"/>
+  </svg>
+</div>
+
+<header>
+  <div class="header-top">
+    <div class="logo-wrap">
+      <div class="logo-icon">🔬</div>
+      <div class="logo-text">
+        <h1>علوم طبيعية | السنة الثانية ثانوي</h1>
+        <p>مراجعة شاملة مع اختبارات تفاعلية</p>
+      </div>
+    </div>
+    <div class="global-score">
+      <span>نتيجتك</span>
+      <div class="score-ring" id="globalScore">—</div>
+    </div>
+  </div>
+  <div class="unit-nav">
+    <button class="unit-nav-btn active" onclick="showUnit('u1',this)">🔬 الخلية بالمجهر</button>
+    <button class="unit-nav-btn" onclick="showUnit('u2',this)">🧬 المورثة ADN</button>
+    <button class="unit-nav-btn" onclick="showUnit('u3',this)">🌿 التنوع البيولوجي والطفرات</button>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+<!-- ============================================================ -->
+<!--  UNIT 1: الخلية بالمجهر الضوئي والإلكتروني              -->
+<!-- ============================================================ -->
+<section class="unit-section active" id="u1">
+
+  <div class="unit-hero" style="background: linear-gradient(135deg, #0d3320 0%, #1a7a4a 70%, #0d9488 100%);">
+    <div class="hero-icon">🔬</div>
+    <div class="unit-hero-badge">الوحدة الأولى</div>
+    <h2>الخلية بالمجهر الضوئي والإلكتروني</h2>
+    <p>دراسة مقارنة لتقنيتي التكبير — المجهر الضوئي والمجهر الإلكتروني — وما تكشفانه من بنية الخلية الحية</p>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showPanel('u1','lesson',this)">📖 الدرس</button>
+    <button class="inner-tab" onclick="showPanel('u1','cards',this)">🃏 بطاقات</button>
+    <button class="inner-tab" onclick="showPanel('u1','quiz',this)">📝 الاختبار</button>
+  </div>
+
+  <!-- LESSON PANEL -->
+  <div class="panel active" id="u1-lesson">
+
+    <div class="lesson-grid">
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#dcfce7;">🔍</div>
+          <h3>المجهر الضوئي (Microscope Optique)</h3>
+        </div>
+        <ul>
+          <li>يعتمد على الضوء المرئي لتكبير الأجسام الدقيقة</li>
+          <li>قدرة التكبير: من 10× حتى 1000× (في أحسن الأحوال)</li>
+          <li>قدرة الفصل: ~0.2 ميكرومتر (200 nm)</li>
+          <li>يسمح برؤية الخلايا الحية والخلايا الميتة الملونة</li>
+          <li>يُرى: النواة، الغشاء، السيتوبلازم، بعض العضيات الكبيرة</li>
+          <li>لا يُرى: الريبوسومات، الميتوكوندريا بتفاصيلها، الشبكة الإندوبلازمية</li>
+          <li>سهل الاستخدام، غير مكلف، يصلح للمخابر المدرسية</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#d1fae5;">⚡</div>
+          <h3>المجهر الإلكتروني (Microscope Électronique)</h3>
+        </div>
+        <ul>
+          <li>يعتمد على حزمة إلكترونات بدل الضوء المرئي</li>
+          <li>قدرة التكبير: حتى 1,000,000× (مليون مرة)</li>
+          <li>قدرة الفصل: ~0.2 نانومتر (1000× أقوى من الضوئي)</li>
+          <li>لا يمكن رؤية الخلايا الحية (تحتاج إعداداً خاصاً)</li>
+          <li>يُرى: كل عضيات الخلية بتفاصيلها الدقيقة</li>
+          <li>نوعان: إلكتروني نافذ (TEM) وإلكتروني ماسح (SEM)</li>
+          <li>مكلف جداً، يستلزم تدريباً متخصصاً</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="full-card">
+      <h3>📊 جدول مقارنة تفصيلي بين المجهرين</h3>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="th-feature">معيار المقارنة</th>
+              <th class="th-opt">المجهر الضوئي</th>
+              <th class="th-opt2">المجهر الإلكتروني</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>مصدر الإضاءة</td><td>الضوء المرئي (فوتونات)</td><td>حزمة إلكترونات</td></tr>
+            <tr><td>قدرة الفصل</td><td>0.2 ميكرومتر (200 nm)</td><td>0.2 نانومتر (0.0002 μm)</td></tr>
+            <tr><td>أقصى تكبير</td><td>~1000×</td><td>~1,000,000×</td></tr>
+            <tr><td>العينات</td><td>حية أو ميتة (شرائح رقيقة)</td><td>ميتة ومعالجة فقط</td></tr>
+            <tr><td>الصورة</td><td>ملونة طبيعياً أو بالأصباغ</td><td>بالأبيض والأسود (تُلوَّن رقمياً)</td></tr>
+            <tr><td>ما يُرى</td><td>النواة، الغشاء، السيتوبلازم</td><td>الريبوسومات، الميتوكوندريا، الجسيمات الدقيقة</td></tr>
+            <tr><td>التكلفة</td><td>منخفضة نسبياً</td><td>مرتفعة جداً</td></tr>
+            <tr><td>الاستخدام</td><td>مخابر التعليم والطب</td><td>البحث العلمي والمتخصص</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- What we see in each -->
+    <div class="microscope-compare">
+      <div class="micro-card">
+        <h4>🔍 ما يظهر بالمجهر الضوئي</h4>
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cell outline -->
+          <ellipse cx="110" cy="100" rx="90" ry="80" fill="#f0fdf4" stroke="#1a7a4a" stroke-width="2.5"/>
+          <!-- Nucleus -->
+          <ellipse cx="110" cy="95" rx="35" ry="28" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+          <text x="110" y="99" text-anchor="middle" font-size="9" fill="#166534" font-weight="bold">النواة</text>
+          <!-- Vacuole -->
+          <ellipse cx="70" cy="130" rx="18" ry="14" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+          <text x="70" y="134" text-anchor="middle" font-size="7" fill="#065f46">فجوة</text>
+          <!-- Cytoplasm label -->
+          <text x="160" y="60" text-anchor="middle" font-size="8" fill="#4b7a5e">سيتوبلازم</text>
+          <!-- Cell membrane label -->
+          <text x="110" y="20" text-anchor="middle" font-size="8" fill="#1a7a4a">غشاء خلوي</text>
+          <line x1="110" y1="23" x2="110" y2="20" stroke="#1a7a4a" stroke-width="1"/>
+        </svg>
+        <p style="font-size:0.78rem; color:var(--text-dim); text-align:center; margin-top:8px;">يُرى: الغشاء، النواة، السيتوبلازم، الفجوات</p>
+      </div>
+
+      <div class="micro-card">
+        <h4>⚡ ما يظهر بالمجهر الإلكتروني</h4>
+        <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cell outline -->
+          <ellipse cx="110" cy="100" rx="90" ry="80" fill="#f0fdf4" stroke="#1a7a4a" stroke-width="2.5"/>
+          <!-- Nucleus with detail -->
+          <ellipse cx="110" cy="90" rx="35" ry="28" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+          <text x="110" y="88" text-anchor="middle" font-size="8" fill="#166534" font-weight="bold">النواة</text>
+          <!-- Nuclear pores -->
+          <circle cx="85" cy="85" r="3" fill="#15803d" opacity="0.7"/>
+          <circle cx="130" cy="80" r="3" fill="#15803d" opacity="0.7"/>
+          <!-- Mitochondria -->
+          <ellipse cx="155" cy="110" rx="14" ry="9" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+          <text x="155" y="130" text-anchor="middle" font-size="7" fill="#92400e">ميتوكوندريا</text>
+          <!-- Ribosomes dots -->
+          <circle cx="70" cy="80" r="3" fill="#7c3aed"/>
+          <circle cx="80" cy="90" r="3" fill="#7c3aed"/>
+          <circle cx="65" cy="100" r="3" fill="#7c3aed"/>
+          <text x="58" y="118" text-anchor="middle" font-size="6.5" fill="#5b21b6">ريبوسومات</text>
+          <!-- ER -->
+          <path d="M75 140 Q95 135 115 140 Q135 145 155 140" stroke="#0d9488" fill="none" stroke-width="2"/>
+          <text x="115" y="162" text-anchor="middle" font-size="7" fill="#0f766e">ش. إندوبلازمية</text>
+          <!-- Golgi -->
+          <path d="M130 95 Q145 92 150 95" stroke="#dc2626" fill="none" stroke-width="1.5"/>
+          <path d="M128 99 Q145 96 152 99" stroke="#dc2626" fill="none" stroke-width="1.5"/>
+          <text x="170" y="92" text-anchor="middle" font-size="6.5" fill="#991b1b">غولجي</text>
+        </svg>
+        <p style="font-size:0.78rem; color:var(--text-dim); text-align:center; margin-top:8px;">يُرى: كل عضيات الخلية بتفاصيل دقيقة</p>
+      </div>
+    </div>
+
+    <!-- Key concepts -->
+    <div class="key-concepts">
+      <div class="concept-box">
+        <div class="label">قدرة الفصل</div>
+        <div class="val">Pouvoir de Résolution</div>
+        <div class="desc">أصغر مسافة بين نقطتين يستطيع المجهر تمييزهما — كلما صغرت كان المجهر أقوى</div>
+      </div>
+      <div class="concept-box">
+        <div class="label">التكبير</div>
+        <div class="val">Grossissement</div>
+        <div class="desc">نسبة حجم الصورة المرئية إلى الحجم الحقيقي للجسم. G = taille image / taille réelle</div>
+      </div>
+      <div class="concept-box">
+        <div class="label">MET و MEB</div>
+        <div class="val">نوعا المجهر الإلكتروني</div>
+        <div class="desc">MET (نافذ): يدرس البنية الداخلية. MEB (ماسح): يدرس السطح الخارجي للخلية</div>
+      </div>
+    </div>
+
+  </div><!-- end lesson panel -->
+
+  <!-- FLASHCARDS PANEL -->
+  <div class="panel" id="u1-cards">
+    <div class="fc-wrap" id="fc-wrap-u1">
+      <div class="fc-title">🃏 بطاقات مراجعة — الخلية بالمجهر</div>
+      <div class="flashcard-3d" id="fc-u1" onclick="flipFC('u1')">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-hint">👆 انقر لرؤية الإجابة</div>
+            <div class="fc-q" id="fcq-u1"></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-hint">💡 الإجابة</div>
+            <div class="fc-a" id="fca-u1"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-btn" onclick="prevFC('u1')">◀ السابق</button>
+        <span class="fc-count" id="fcc-u1"></span>
+        <button class="fc-btn" onclick="nextFC('u1')">التالي ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ PANEL -->
+  <div class="panel" id="u1-quiz">
+    <div class="quiz-wrap" id="quiz-u1"></div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!--  UNIT 2: المورثة ADN                                       -->
+<!-- ============================================================ -->
+<section class="unit-section" id="u2">
+
+  <div class="unit-hero" style="background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 60%, #0d9488 100%);">
+    <div class="hero-icon">🧬</div>
+    <div class="unit-hero-badge">الوحدة الثانية</div>
+    <h2>المورثة (Gène) والحمض النووي ADN</h2>
+    <p>بنية الحمض النووي ADN، تضاعفه، وكيف يحمل المعلومات الوراثية من جيل إلى جيل</p>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showPanel('u2','lesson',this)">📖 الدرس</button>
+    <button class="inner-tab" onclick="showPanel('u2','cards',this)">🃏 بطاقات</button>
+    <button class="inner-tab" onclick="showPanel('u2','quiz',this)">📝 الاختبار</button>
+  </div>
+
+  <!-- LESSON -->
+  <div class="panel active" id="u2-lesson">
+
+    <div class="lesson-grid">
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#ede9fe;">🧬</div>
+          <h3>تعريف ADN</h3>
+        </div>
+        <ul>
+          <li>ADN = Acide DésoxyriboNucléique (حمض الديوكسي ريبونيوكليك)</li>
+          <li>جزيء ضخم على شكل لولب مزدوج (Double Hélice)</li>
+          <li>يوجد في نواة الخلية (الكروموسومات) وكذلك في الميتوكوندريا</li>
+          <li>يحمل المعلومات الوراثية اللازمة لبناء البروتينات والتحكم في الخلية</li>
+          <li>في الإنسان: 46 كروموسوم = ~3 مليار قاعدة نيتروجينية</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#dbeafe;">🔗</div>
+          <h3>بنية ADN</h3>
+        </div>
+        <ul>
+          <li>سلسلتان بولينيوكليوتيدية متوازيتان ومتعاكستتا الاتجاه</li>
+          <li>كل نيوكليوتيد يتكون من: سكر (ديوكسيريبوز) + فوسفات + قاعدة نيتروجينية</li>
+          <li>4 قواعد نيتروجينية: A (أدنين)، T (ثيمين)، G (غوانين)، C (سيتوزين)</li>
+          <li>قاعدة التكامل: A يرتبط بـ T (رابطتان) — G يرتبط بـ C (3 روابط)</li>
+          <li>السلسلتان مرتبطتان بروابط هيدروجينية ضعيفة</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DNA Diagram -->
+    <div class="full-card">
+      <h3>🔬 تمثيل بنية ADN</h3>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; align-items:center; flex-wrap:wrap;">
+        <div>
+          <svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:200px; display:block; margin:0 auto;">
+            <!-- Left sugar-phosphate backbone -->
+            <path d="M40 20 Q30 50 40 80 Q50 110 40 140 Q30 170 40 200 Q50 230 40 260" stroke="#1a7a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Right sugar-phosphate backbone -->
+            <path d="M160 20 Q170 50 160 80 Q150 110 160 140 Q170 170 160 200 Q150 230 160 260" stroke="#0d9488" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Base pairs -->
+            <!-- A-T -->
+            <line x1="45" y1="50" x2="155" y2="50" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4"/>
+            <rect x="38" y="43" width="28" height="14" rx="4" fill="#4ade80" stroke="#16a34a" stroke-width="1"/>
+            <text x="52" y="53" text-anchor="middle" font-size="8" fill="#14532d" font-weight="bold">A</text>
+            <rect x="134" y="43" width="28" height="14" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+            <text x="148" y="53" text-anchor="middle" font-size="8" fill="#92400e" font-weight="bold">T</text>
+
+            <!-- G-C -->
+            <line x1="45" y1="100" x2="155" y2="100" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4"/>
+            <rect x="38" y="93" width="28" height="14" rx="4" fill="#86efac" stroke="#16a34a" stroke-width="1"/>
+            <text x="52" y="103" text-anchor="middle" font-size="8" fill="#14532d" font-weight="bold">G</text>
+            <rect x="134" y="93" width="28" height="14" rx="4" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1"/>
+            <text x="148" y="103" text-anchor="middle" font-size="8" fill="#4c1d95" font-weight="bold">C</text>
+
+            <!-- T-A -->
+            <line x1="45" y1="150" x2="155" y2="150" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4"/>
+            <rect x="38" y="143" width="28" height="14" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+            <text x="52" y="153" text-anchor="middle" font-size="8" fill="#92400e" font-weight="bold">T</text>
+            <rect x="134" y="143" width="28" height="14" rx="4" fill="#4ade80" stroke="#16a34a" stroke-width="1"/>
+            <text x="148" y="153" text-anchor="middle" font-size="8" fill="#14532d" font-weight="bold">A</text>
+
+            <!-- C-G -->
+            <line x1="45" y1="200" x2="155" y2="200" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4"/>
+            <rect x="38" y="193" width="28" height="14" rx="4" fill="#c4b5fd" stroke="#7c3aed" stroke-width="1"/>
+            <text x="52" y="203" text-anchor="middle" font-size="8" fill="#4c1d95" font-weight="bold">C</text>
+            <rect x="134" y="193" width="28" height="14" rx="4" fill="#86efac" stroke="#16a34a" stroke-width="1"/>
+            <text x="148" y="203" text-anchor="middle" font-size="8" fill="#14532d" font-weight="bold">G</text>
+
+            <!-- Labels -->
+            <text x="22" y="140" text-anchor="middle" font-size="7" fill="#1a7a4a" writing-mode="tb">سكر-فوسفات</text>
+            <text x="178" y="140" text-anchor="middle" font-size="7" fill="#0d9488" writing-mode="tb">سكر-فوسفات</text>
+            <!-- H bonds label -->
+            <text x="100" y="240" text-anchor="middle" font-size="8" fill="#6b7280">روابط هيدروجينية</text>
+          </svg>
+        </div>
+        <div>
+          <div class="key-concepts" style="flex-direction:column;">
+            <div class="concept-box">
+              <div class="label">قاعدة تكامل القواعد</div>
+              <div class="val">A ↔ T &nbsp;|&nbsp; G ↔ C</div>
+              <div class="desc">أدنين مع ثيمين (رابطتان هيدروجينيتان) — غوانين مع سيتوزين (3 روابط)</div>
+            </div>
+            <div class="concept-box">
+              <div class="label">المورثة (Gène)</div>
+              <div class="val">قطعة من ADN</div>
+              <div class="desc">تسلسل محدد من القواعد النيتروجينية يُرمِّز لبروتين بعينه أو صفة وراثية</div>
+            </div>
+            <div class="concept-box">
+              <div class="label">الكروموسوم</div>
+              <div class="val">ADN + بروتينات هيستون</div>
+              <div class="desc">جزيء ADN ملتفّ حول بروتينات الهيستون ومحزوم داخل النواة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Replication -->
+    <div class="full-card">
+      <h3>🔄 تضاعف ADN (Réplication)</h3>
+      <p>عملية نسخ ADN تحدث قبل كل انقسام خلوي لضمان حصول الخليتين الجديدتين على نسخة متطابقة من المعلومات الوراثية.</p>
+      <br>
+      <ol class="step-list">
+        <li><strong>فك اللولب:</strong> تقوم إنزيمات الهيليكاز بفك الروابط الهيدروجينية وفصل السلسلتين</li>
+        <li><strong>التركيب:</strong> إنزيم ADN بوليميراز يقرأ كل سلسلة ويُكمّل الجزيء بقواعد مكملة وفق قاعدة A-T / G-C</li>
+        <li><strong>النتيجة:</strong> جزيئان مطابقان، كل منهما يحتوي سلسلة قديمة وسلسلة جديدة (تضاعف شبه محافظ)</li>
+        <li><strong>مكان الحدوث:</strong> داخل نواة الخلية أثناء مرحلة S من دورة الخلية</li>
+      </ol>
+    </div>
+
+    <div class="lesson-grid">
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#dbeafe;">📋</div>
+          <h3>الرمز الوراثي (Code Génétique)</h3>
+        </div>
+        <ul>
+          <li>كل 3 قواعد نيتروجينية متتالية = كودون (Codon)</li>
+          <li>كل كودون يُرمِّز لحمض أميني واحد</li>
+          <li>يُحوَّل رمز ADN إلى ARNm ثم إلى بروتين</li>
+          <li>ARN مرسال (ARNm) ناقل للمعلومات من النواة للريبوسوم</li>
+          <li>ARN ناقل (ARNt) يجلب الأحماض الأمينية</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#fce7f3;">🧪</div>
+          <h3>تعبير المورثة (Expression)</h3>
+        </div>
+        <ul>
+          <li><strong>الاستنساخ (Transcription):</strong> ADN → ARNm في النواة</li>
+          <li><strong>الترجمة (Traduction):</strong> ARNm → بروتين في الريبوسوم</li>
+          <li>البروتينات هي التي تُحدد صفات الكائن الحي</li>
+          <li>مورثة واحدة = بروتين واحد (في الغالب)</li>
+          <li>التعبير الجيني ينظّمه المحيط وعوامل داخلية</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- end u2 lesson -->
+
+  <div class="panel" id="u2-cards">
+    <div class="fc-wrap">
+      <div class="fc-title">🃏 بطاقات مراجعة — المورثة ADN</div>
+      <div class="flashcard-3d" id="fc-u2" onclick="flipFC('u2')">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-hint">👆 انقر لرؤية الإجابة</div>
+            <div class="fc-q" id="fcq-u2"></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-hint">💡 الإجابة</div>
+            <div class="fc-a" id="fca-u2"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-btn" onclick="prevFC('u2')">◀ السابق</button>
+        <span class="fc-count" id="fcc-u2"></span>
+        <button class="fc-btn" onclick="nextFC('u2')">التالي ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="u2-quiz">
+    <div class="quiz-wrap" id="quiz-u2"></div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!--  UNIT 3: التنوع البيولوجي والطفرات                        -->
+<!-- ============================================================ -->
+<section class="unit-section" id="u3">
+
+  <div class="unit-hero" style="background: linear-gradient(135deg, #14532d 0%, #166534 50%, #b45309 100%);">
+    <div class="hero-icon">🌿</div>
+    <div class="unit-hero-badge">الوحدة الثالثة</div>
+    <h2>التنوع البيولوجي والطفرات الوراثية</h2>
+    <p>كيف تنشأ الطفرات، أسبابها وتأثيراتها، ودورها في إحداث التنوع البيولوجي عبر الأجيال</p>
+  </div>
+
+  <div class="inner-tabs">
+    <button class="inner-tab active" onclick="showPanel('u3','lesson',this)">📖 الدرس</button>
+    <button class="inner-tab" onclick="showPanel('u3','cards',this)">🃏 بطاقات</button>
+    <button class="inner-tab" onclick="showPanel('u3','quiz',this)">📝 الاختبار</button>
+  </div>
+
+  <!-- LESSON -->
+  <div class="panel active" id="u3-lesson">
+
+    <div class="lesson-grid">
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#fef9c3;">🌍</div>
+          <h3>التنوع البيولوجي (Biodiversité)</h3>
+        </div>
+        <ul>
+          <li>تنوع الكائنات الحية على مستوى الأنواع، الأجناس، والنظم البيئية</li>
+          <li>مصادر التنوع: الطفرات + التكاثر الجنسي (التقاطع والتوزيع العشوائي)</li>
+          <li>التنوع يمنح الكائنات القدرة على التكيف مع البيئة</li>
+          <li>الانتخاب الطبيعي يحتفظ بالصفات المفيدة ويُزيل الضارة</li>
+          <li>الأنواع المتنافسة تتطور عبر ملايين السنين</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#fee2e2;">⚡</div>
+          <h3>الطفرة الوراثية (Mutation)</h3>
+        </div>
+        <ul>
+          <li>تغيّر فجائي ودائم في تسلسل قواعد ADN</li>
+          <li>قد تكون تلقائية (عفوية) أو مُستحثة بعوامل خارجية</li>
+          <li>تنتقل للأجيال القادمة إذا أصابت خلايا التكاثر (الجاميتات)</li>
+          <li>معظم الطفرات: محايدة أو ضارة — نادراً: مفيدة</li>
+          <li>تُعدّ المحرك الأول للتطور والتنوع البيولوجي</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Types of mutations -->
+    <div class="full-card">
+      <h3>🔬 أنواع الطفرات الجينية</h3>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th class="th-feature">نوع الطفرة</th>
+              <th class="th-opt">التعريف</th>
+              <th class="th-opt2">مثال</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الاستبدال (Substitution)</strong></td>
+              <td>استبدال قاعدة نيتروجينية بأخرى</td>
+              <td>A يُستبدل بـ G في موقع معين → فقر الدم المنجلي</td>
+            </tr>
+            <tr>
+              <td><strong>الإدراج (Insertion)</strong></td>
+              <td>إضافة قاعدة أو أكثر للسلسلة</td>
+              <td>يُسبب تغيير إطار القراءة وتغيير كل البروتين</td>
+            </tr>
+            <tr>
+              <td><strong>الحذف (Délétion)</strong></td>
+              <td>فقدان قاعدة أو أكثر من السلسلة</td>
+              <td>مرض ديشين للحثل العضلي</td>
+            </tr>
+            <tr>
+              <td><strong>طفرات صامتة</strong></td>
+              <td>تغيّر القاعدة لكن البروتين لا يتغير</td>
+              <td>نظراً لاحتياطية الرمز الوراثي</td>
+            </tr>
+            <tr>
+              <td><strong>طفرات كروموسومية</strong></td>
+              <td>تغيير في بنية أو عدد الكروموسومات</td>
+              <td>متلازمة داون (47 كروموسوم بدلاً من 46)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="lesson-grid">
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#fce7f3;">☢️</div>
+          <h3>أسباب الطفرات (Mutagènes)</h3>
+        </div>
+        <ul>
+          <li><strong>فيزيائية:</strong> الأشعة فوق البنفسجية (UV)، الأشعة السينية (X)، الإشعاعات النووية</li>
+          <li><strong>كيميائية:</strong> المواد المسرطنة (تبغ، ملوثات، بعض المبيدات)</li>
+          <li><strong>بيولوجية:</strong> بعض الفيروسات (كفيروس HPV)</li>
+          <li><strong>تلقائية (عفوية):</strong> أخطاء أثناء تضاعف ADN</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="info-card-icon" style="background:#dcfce7;">🛡️</div>
+          <h3>آليات إصلاح ADN</h3>
+        </div>
+        <ul>
+          <li>تمتلك الخلية إنزيمات متخصصة لاكتشاف وإصلاح الأخطاء</li>
+          <li>إنزيمات الإصلاح: بوليميراز، ليغاز، إنزيمات قاطعة</li>
+          <li>إذا فشل الإصلاح: الخلية تدخل في موت خلوي مبرمج (Apoptose)</li>
+          <li>فشل آليات الإصلاح قد يؤدي إلى السرطان</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Impact of mutations -->
+    <div class="full-card">
+      <h3>🌿 العلاقة بين الطفرة والتنوع البيولوجي</h3>
+      <p>تُعدّ الطفرات الوراثية المصدر الأول للتنوع الجيني داخل الأنواع. عندما تصيب الطفرة خلايا تكاثرية (بويضة أو حيوان منوي) فإنها تُورَّث لكل الأجيال اللاحقة.</p>
+      <p style="margin-top:10px;">يعمل <strong>الانتخاب الطبيعي</strong> كمرشّح: الطفرات المفيدة تنتشر لأن أصحابها ينجحون في التكاثر أكثر — الطفرات الضارة تختفي تدريجياً من المجتمع.</p>
+      <p style="margin-top:10px;">مثال تطبيقي: مقاومة البكتيريا للمضادات الحيوية هي نتيجة طفرة مفيدة للبكتيريا انتشرت بسبب الانتخاب الطبيعي.</p>
+      <div class="key-concepts" style="margin-top:18px;">
+        <div class="concept-box">
+          <div class="label">الانتخاب الطبيعي</div>
+          <div class="val">Sélection Naturelle</div>
+          <div class="desc">بقاء الأفراد الأكثر تكيفاً وتكاثرهم، مما يُديم الصفات المفيدة</div>
+        </div>
+        <div class="concept-box">
+          <div class="label">الطفرة النافعة</div>
+          <div class="val">Mutation Avantageuse</div>
+          <div class="desc">تزيد قدرة الفرد على البقاء والتكاثر في بيئته — نادرة لكن محرك التطور</div>
+        </div>
+        <div class="concept-box">
+          <div class="label">الانجراف الجيني</div>
+          <div class="val">Dérive Génétique</div>
+          <div class="desc">تغيير عشوائي في تركيبة المجتمع الجيني بسبب الصدفة لا الانتخاب</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end u3 lesson -->
+
+  <div class="panel" id="u3-cards">
+    <div class="fc-wrap">
+      <div class="fc-title">🃏 بطاقات مراجعة — التنوع والطفرات</div>
+      <div class="flashcard-3d" id="fc-u3" onclick="flipFC('u3')">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-hint">👆 انقر لرؤية الإجابة</div>
+            <div class="fc-q" id="fcq-u3"></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-hint">💡 الإجابة</div>
+            <div class="fc-a" id="fca-u3"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-btn" onclick="prevFC('u3')">◀ السابق</button>
+        <span class="fc-count" id="fcc-u3"></span>
+        <button class="fc-btn" onclick="nextFC('u3')">التالي ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="u3-quiz">
+    <div class="quiz-wrap" id="quiz-u3"></div>
+  </div>
+
+</section>
+
+</div><!-- end container -->
+</main>
+
+<footer>
+  <p>📚 مراجعة علوم طبيعية | السنة الثانية ثانوي — جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const DATA = {
+  u1: {
+    flashcards: [
+      { q: 'ما هي قدرة الفصل للمجهر الضوئي وماذا تعني؟', a: 'قدرة الفصل = 0.2 ميكرومتر (200nm). تعني أصغر مسافة بين نقطتين يميزهما المجهر كنقطتين منفصلتين. كلما صغرت قدرة الفصل كان المجهر أكثر دقة.' },
+      { q: 'بم يختلف المجهر الإلكتروني عن الضوئي في مصدر الإضاءة؟', a: 'المجهر الضوئي: يعتمد على الضوء المرئي (photons). المجهر الإلكتروني: يعتمد على حزمة من الإلكترونات، مما يعطيه قدرة فصل أعلى بـ 1000 مرة.' },
+      { q: 'ما الهياكل الخلوية التي يمكن رؤيتها فقط بالمجهر الإلكتروني وليس الضوئي؟', a: 'الريبوسومات، الشبكة الإندوبلازمية بتفاصيلها، المسافة بين الغشاءين، الحويصلات الصغيرة، مسامات النواة (المسام النووية).' },
+      { q: 'لماذا لا يمكن رؤية الخلايا الحية بالمجهر الإلكتروني؟', a: 'لأن تحضير العينات يستلزم تجفيف الخلايا وطمرها في راتنجات صلبة وتقطيعها لشرائح رفيعة جداً — هذه العملية تقتل الخلايا.' },
+      { q: 'ما الفرق بين MET و MEB؟', a: 'MET (نافذ): يُرسل الإلكترونات خلال العينة لدراسة البنية الداخلية للخلية. MEB (ماسح): يمسح سطح العينة لإعطاء صورة ثلاثية الأبعاد للسطح الخارجي.' },
+      { q: 'كيف تحسب التكبير الكلي للمجهر الضوئي؟', a: 'التكبير الكلي = تكبير العدسة الشيئية × تكبير عدسة العين. مثال: عدسة شيئية 40× × عدسة عين 10× = تكبير كلي 400×' }
+    ],
+    quiz: [
+      {
+        q: 'ما الفائدة الرئيسية للمجهر الإلكتروني مقارنة بالمجهر الضوئي؟',
+        opts: ['يمكن استخدامه لرؤية الخلايا الحية', 'قدرة فصل أعلى بكثير تسمح برؤية التفاصيل الدقيقة جداً', 'أرخص ثمناً وأسهل استخداماً', 'يعطي صوراً ملونة بشكل طبيعي'],
+        correct: 1,
+        explain: 'قدرة فصل المجهر الإلكتروني تبلغ 0.2 نانومتر مقابل 200 نانومتر للضوئي — أي تفوق بـ 1000 مرة.'
+      },
+      {
+        q: 'أي مما يلي يُرى بالمجهر الضوئي؟',
+        opts: ['الريبوسومات', 'النواة الخلوية', 'مسامات النواة', 'الميتوكوندريا بتفاصيلها الكاملة'],
+        correct: 1,
+        explain: 'النواة كبيرة بما يكفي لتُرى بالمجهر الضوئي، أما الريبوسومات ومسامات النواة فتحتاج مجهراً إلكترونياً.'
+      },
+      {
+        q: 'تساوي قدرة الفصل للمجهر الإلكتروني حوالي:',
+        opts: ['0.2 ميكرومتر', '200 نانومتر', '0.2 نانومتر', '2 ميليمتر'],
+        correct: 2,
+        explain: '0.2 نانومتر = 0.0002 ميكرومتر. هذا ما يجعل المجهر الإلكتروني قادراً على رؤية جزيئات ضخمة كالريبوسومات.'
+      },
+      {
+        q: 'ما نوع المجهر الإلكتروني الذي يُعطي صورة ثلاثية الأبعاد للسطح الخلوي؟',
+        opts: ['MET (النافذ)', 'MEB (الماسح)', 'المجهر الضوئي الفوري', 'المجهر الثنائي العدسة'],
+        correct: 1,
+        explain: 'MEB (Microscope Électronique à Balayage) يمسح سطح العينة لإعطاء صورة طبوغرافية ثلاثية الأبعاد.'
+      },
+      {
+        q: 'إذا كانت صورة خلية بالمجهر طولها 4 سم والتكبير 1000×، فما الطول الحقيقي للخلية؟',
+        opts: ['40 ميكرومتر', '4 ميكرومتر', '400 ميكرومتر', '0.4 ميكرومتر'],
+        correct: 0,
+        explain: 'الحجم الحقيقي = حجم الصورة ÷ التكبير = 4 سم ÷ 1000 = 0.004 سم = 40 ميكرومتر'
+      }
+    ]
+  },
+
+  u2: {
+    flashcards: [
+      { q: 'ما هو الاسم الكامل لـ ADN وما تركيبه الأساسي؟', a: 'ADN = Acide DésoxyriboNucléique. يتكون من سلسلتين بولينيوكليوتيدية على شكل لولب مزدوج. كل نيوكليوتيد = سكر (ديوكسيريبوز) + فوسفات + قاعدة نيتروجينية.' },
+      { q: 'ما القواعد النيتروجينية الأربع في ADN وكيف ترتبط؟', a: 'A (أدنين)، T (ثيمين)، G (غوانين)، C (سيتوزين). القاعدة: A↔T بروابط هيدروجينية مزدوجة، G↔C بثلاث روابط هيدروجينية. هذا هو التكامل.' },
+      { q: 'ما المقصود بتضاعف ADN وأين يحدث؟', a: 'تضاعف ADN = نسخ الجزيء لإنتاج جزيئين متطابقين. يحدث في نواة الخلية أثناء مرحلة S. يسمى "شبه محافظ" لأن كل جزيء ناتج يحتوي سلسلة أصلية وأخرى جديدة.' },
+      { q: 'ما هي المورثة (Gène) وأين توجد؟', a: 'المورثة هي تسلسل محدد من القواعد النيتروجينية في جزيء ADN يُرمِّز لبروتين أو صفة وراثية معينة. توجد في الكروموسومات داخل نواة الخلية.' },
+      { q: 'ما الفرق بين الاستنساخ والترجمة في تعبير المورثة؟', a: 'الاستنساخ (Transcription): ADN → ARNm يحدث في النواة. الترجمة (Traduction): ARNm → بروتين يحدث في الريبوسوم في السيتوبلازم.' },
+      { q: 'ما الكودون وما علاقته بالأحماض الأمينية؟', a: 'الكودون هو تسلسل 3 قواعد نيتروجينية متتالية على ARNm. كل كودون يُرمِّز لحمض أميني واحد. مثال: AUG = ميتيونين (كودون البداية).' }
+    ],
+    quiz: [
+      {
+        q: 'ما ترتيب قواعد ADN المكملة لهذا التسلسل: A-T-G-C-A ?',
+        opts: ['A-T-G-C-A', 'T-A-C-G-T', 'U-A-C-G-U', 'G-C-A-T-G'],
+        correct: 1,
+        explain: 'بتطبيق قاعدة التكامل: A↔T و G↔C — التسلسل المكمل هو T-A-C-G-T'
+      },
+      {
+        q: 'ماذا يُسمى تضاعف ADN وما خاصيته الرئيسية؟',
+        opts: ['الاستنساخ — يُنتج ARNm', 'التضاعف شبه المحافظ — كل جزيء ناتج له سلسلة قديمة وجديدة', 'الترجمة — يُنتج بروتيناً', 'الانقسام — يقسم الكروموسومات'],
+        correct: 1,
+        explain: 'التضاعف شبه المحافظ: السلسلتان الأصليتان تنفصلان وتُكمَّل كل منهما — الجزيء الناتج يحتوي نصفاً قديماً ونصفاً جديداً.'
+      },
+      {
+        q: 'أين يحدث تخليق البروتين بعد الاستنساخ؟',
+        opts: ['النواة', 'الميتوكوندريا', 'الريبوسوم في السيتوبلازم', 'جهاز غولجي'],
+        correct: 2,
+        explain: 'ARNm يخرج من النواة إلى السيتوبلازم حيث تقرأه الريبوسومات وتُركّب البروتين (الترجمة).'
+      },
+      {
+        q: 'كم رابطة هيدروجينية تربط الغوانين بالسيتوزين؟',
+        opts: ['رابطة واحدة', 'رابطتان', 'ثلاث روابط', 'أربع روابط'],
+        correct: 2,
+        explain: 'G↔C: 3 روابط هيدروجينية (أقوى) — A↔T: 2 روابط هيدروجينية (أضعف). هذا يجعل مناطق GC في ADN أكثر استقراراً.'
+      },
+      {
+        q: 'ما المقصود بالرمز الوراثي (Code Génétique)؟',
+        opts: ['تسلسل الكروموسومات في الخلية', 'نظام ترجمة تسلسل 3 قواعد ADN لحمض أميني', 'طريقة انقسام الخلايا', 'عدد المورثات في الإنسان'],
+        correct: 1,
+        explain: 'الرمز الوراثي: كل 3 قواعد متتالية (كودون) على ARNm تُرمِّز لحمض أميني واحد — هكذا تُترجم المعلومات الجينية لبروتينات.'
+      },
+      {
+        q: 'إذا كان تسلسل ADN هو: TAC — ما تسلسل ARNm المقابل؟',
+        opts: ['TAC', 'AUG', 'ATG', 'UAC'],
+        correct: 1,
+        explain: 'في الاستنساخ: T→A، A→U (وليس T لأن ARN يحتوي U بدلاً من T)، C→G. إذن TAC يُعطي AUG على ARNm.'
+      }
+    ]
+  },
+
+  u3: {
+    flashcards: [
+      { q: 'ما تعريف الطفرة الوراثية وأهميتها؟', a: 'الطفرة = تغيّر فجائي ودائم في تسلسل قواعد ADN. تُعدّ مصدر التنوع الجيني الأول — تُولّد الاختلافات بين الأفراد وتُغذّي التطور عبر الأجيال.' },
+      { q: 'ما أنواع الطفرات الجينية الثلاثة الرئيسية؟', a: '1. الاستبدال (Substitution): استبدال قاعدة بأخرى. 2. الإدراج (Insertion): إضافة قاعدة أو أكثر. 3. الحذف (Délétion): فقدان قاعدة أو أكثر. الأخيران يُسببان تغيير إطار القراءة (Frameshift).' },
+      { q: 'ما العوامل المُحفِّزة للطفرات (Mutagènes)؟', a: 'فيزيائية: أشعة UV، أشعة X، الإشعاع النووي. كيميائية: المواد المسرطنة (تبغ، ملوثات). بيولوجية: بعض الفيروسات. تلقائية: أخطاء في تضاعف ADN.' },
+      { q: 'ما الفرق بين التنوع الجيني والتنوع الظاهري؟', a: 'التنوع الجيني: اختلاف تسلسل ADN بين الأفراد (أليلات مختلفة). التنوع الظاهري: اختلاف الصفات المرئية (الطول، اللون...). يمكن أن يوجد تنوع جيني بدون تنوع ظاهري (طفرة صامتة).' },
+      { q: 'كيف تُساهم الطفرات في التطور؟', a: 'الطفرة تُولّد صفة جديدة → إذا كانت مفيدة يُفضّلها الانتخاب الطبيعي → أصحابها ينجحون في التكاثر أكثر → الصفة تنتشر في المجتمع → مع الزمن يتطور النوع.' },
+      { q: 'لماذا معظم الطفرات محايدة أو ضارة وليست مفيدة؟', a: 'لأن الكائنات الحية نتاج ملايين السنين من التطور والتحسين — تغيير عشوائي في نظام معقد متطور غالباً ما يُفسده. الطفرة المفيدة هي استثناء نادر لكن ذات أثر هائل عبر الزمن.' }
+    ],
+    quiz: [
+      {
+        q: 'ما نوع الطفرة التي تُسبب فقر الدم المنجلي (Drépanocytose)؟',
+        opts: ['حذف كامل لمورثة', 'إدراج قاعدة إضافية', 'استبدال قاعدة واحدة (A بدلاً من T)', 'طفرة كروموسومية'],
+        correct: 2,
+        explain: 'فقر الدم المنجلي سببه استبدال قاعدة واحدة (A→T) في مورثة الهيموغلوبين → حمض أميني مختلف → بروتين مشوه.'
+      },
+      {
+        q: 'أي العوامل التالية يُعدّ مُحفِّزاً بيولوجياً للطفرات؟',
+        opts: ['الأشعة فوق البنفسجية', 'السجائر', 'فيروس HPV', 'الأشعة السينية'],
+        correct: 2,
+        explain: 'فيروس HPV هو مثال على مُحفِّز بيولوجي — يُدمج DNA الفيروسي في DNA الخلية مما يُسبب طفرات تؤدي لسرطان عنق الرحم.'
+      },
+      {
+        q: 'ما نتيجة الطفرة الصامتة (Mutation Silencieuse)؟',
+        opts: ['تُغيّر البروتين المُصنَّع كلياً', 'لا تُغيّر الحمض الأميني المُرمَّز', 'تُسبب موت الخلية فوراً', 'تُضاعف عدد الكروموسومات'],
+        correct: 1,
+        explain: 'الرمز الوراثي مُتكرر (Dégénéré) — عدة كودونات قد تُرمِّز لنفس الحمض الأميني. تغيير القاعدة قد لا يُغيّر الحمض الأميني الناتج.'
+      },
+      {
+        q: 'ما التعريف الصحيح للانتخاب الطبيعي؟',
+        opts: ['عملية تضاعف ADN', 'بقاء الأفراد الأكثر تكيفاً وتكاثرهم أكثر', 'حدوث طفرة تلقائية', 'انجراف الجينات عشوائياً'],
+        correct: 1,
+        explain: 'الانتخاب الطبيعي (Darwin): الأفراد المتكيفون أكثر ينجحون في التكاثر → يورّثون صفاتهم → تنتشر الصفات المفيدة في المجتمع.'
+      },
+      {
+        q: 'ما الطفرة المسؤولة عن متلازمة داون (Trisomie 21)؟',
+        opts: ['استبدال قاعدة نيتروجينية', 'حذف مورثة كاملة', 'وجود كروموسوم 21 إضافي (47 بدلاً من 46)', 'إدراج قاعدة في ADN'],
+        correct: 2,
+        explain: 'تريزومي 21: وجود 3 نسخ من الكروموسوم 21 بدلاً من 2 → 47 كروموسوم إجمالاً. هذا مثال على طفرة كروموسومية في العدد.'
+      },
+      {
+        q: 'لماذا تُعدّ الطفرات في الخلايا التكاثرية أخطر من غيرها؟',
+        opts: ['لأنها لا تُسبب أي ضرر', 'لأنها تُورَّث لكل الأجيال القادمة', 'لأنها تحدث في أي خلية جسمية', 'لأنها قابلة للإصلاح دائماً'],
+        correct: 1,
+        explain: 'طفرة في البويضة أو الحيوان المنوي تنتقل لكل خلايا الكائن الجديد ولأجياله اللاحقة — عكس طفرة الخلايا الجسمية التي لا تُورَّث.'
+      }
+    ]
+  }
+};
+
+// ============================================================
+// STATE
+// ============================================================
+const fcIndex = { u1: 0, u2: 0, u3: 0 };
+const quizAnswers = { u1: {}, u2: {}, u3: {} };
+const quizSubmitted = { u1: false, u2: false, u3: false };
+const scores = {};
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded', () => {
+  ['u1','u2','u3'].forEach(uid => {
+    initFC(uid);
+    initQuiz(uid);
+  });
+});
+
+// ============================================================
+// UNIT / PANEL NAVIGATION
+// ============================================================
+function showUnit(uid, btn) {
+  document.querySelectorAll('.unit-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.unit-nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(uid).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showPanel(uid, panel, btn) {
+  const section = document.getElementById(uid);
+  section.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  section.querySelectorAll('.inner-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(`${uid}-${panel}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+function initFC(uid) { renderFC(uid); }
+
+function renderFC(uid) {
+  const cards = DATA[uid].flashcards;
+  const i = fcIndex[uid];
+  const el = document.getElementById(`fc-${uid}`);
+  if(el) el.classList.remove('flipped');
+  const qEl = document.getElementById(`fcq-${uid}`);
+  const aEl = document.getElementById(`fca-${uid}`);
+  const cEl = document.getElementById(`fcc-${uid}`);
+  if(qEl) qEl.textContent = cards[i].q;
+  if(aEl) aEl.textContent = cards[i].a;
+  if(cEl) cEl.textContent = `${i+1} / ${cards.length}`;
+}
+
+function flipFC(uid) {
+  document.getElementById(`fc-${uid}`).classList.toggle('flipped');
+}
+
+function nextFC(uid) {
+  const cards = DATA[uid].flashcards;
+  fcIndex[uid] = (fcIndex[uid] + 1) % cards.length;
+  renderFC(uid);
+}
+
+function prevFC(uid) {
+  const cards = DATA[uid].flashcards;
+  fcIndex[uid] = (fcIndex[uid] - 1 + cards.length) % cards.length;
+  renderFC(uid);
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+function initQuiz(uid) {
+  const qs = DATA[uid].quiz;
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  let html = `
+    <div class="quiz-header">
+      <h3>📝 اختبار تقييمي</h3>
+      <span class="quiz-meta">${qs.length} أسئلة — اختر الإجابة الصحيحة لكل سؤال</span>
+    </div>
+  `;
+  qs.forEach((q, qi) => {
+    html += `
+      <div class="q-card" id="qcard-${uid}-${qi}">
+        <div class="q-num">السؤال ${qi + 1}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="q-opts">
+          ${q.opts.map((opt, oi) => `
+            <button class="q-opt" id="opt-${uid}-${qi}-${oi}" onclick="selectOpt('${uid}',${qi},${oi})">
+              <span class="q-opt-letter">${letters[oi]}</span>
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-box" id="exp-${uid}-${qi}">💡 ${q.explain}</div>
+      </div>
+    `;
+  });
+  html += `
+    <button class="quiz-submit" id="submit-${uid}" onclick="submitQuiz('${uid}')">✓ تحقق من إجاباتي</button>
+    <div class="result-box" id="result-${uid}">
+      <div class="result-stars" id="stars-${uid}"></div>
+      <div class="result-label">نتيجتك</div>
+      <div class="result-big" id="rscore-${uid}"></div>
+      <div class="result-msg" id="rmsg-${uid}"></div>
+      <button class="retry-btn" onclick="retryQuiz('${uid}')">🔄 إعادة الاختبار</button>
+    </div>
+  `;
+  document.getElementById(`quiz-${uid}`).innerHTML = html;
+}
+
+function selectOpt(uid, qi, oi) {
+  if(quizSubmitted[uid]) return;
+  quizAnswers[uid][qi] = oi;
+  const qs = DATA[uid].quiz;
+  qs[qi].opts.forEach((_, idx) => {
+    const btn = document.getElementById(`opt-${uid}-${qi}-${idx}`);
+    btn.classList.toggle('selected', idx === oi);
+  });
+  document.getElementById(`qcard-${uid}-${qi}`).classList.add('answered');
+}
+
+function submitQuiz(uid) {
+  if(quizSubmitted[uid]) return;
+  quizSubmitted[uid] = true;
+
+  const qs = DATA[uid].quiz;
+  let correct = 0;
+
+  qs.forEach((q, qi) => {
+    const chosen = quizAnswers[uid][qi];
+    q.opts.forEach((_, oi) => {
+      const btn = document.getElementById(`opt-${uid}-${qi}-${oi}`);
+      btn.disabled = true;
+      if(oi === q.correct) { btn.classList.add('correct'); btn.classList.remove('selected'); }
+      else if(chosen === oi) { btn.classList.add('wrong'); btn.classList.remove('selected'); }
+    });
+    if(chosen === q.correct) correct++;
+    document.getElementById(`exp-${uid}-${qi}`).classList.add('show');
+  });
+
+  document.getElementById(`submit-${uid}`).disabled = true;
+
+  const pct = Math.round(correct / qs.length * 100);
+  scores[uid] = pct;
+
+  const stars = pct === 100 ? '⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+  const msg = pct === 100 ? '🎉 ممتاز! أجبت على كل الأسئلة بصحة!' : pct >= 80 ? '👏 أداء رائع! واصل المراجعة.' : pct >= 60 ? '👍 جيد! راجع الأسئلة الخاطئة.' : '📚 تحتاج مراجعة إضافية. لا تستسلم!';
+  document.getElementById(`stars-${uid}`).textContent = stars;
+  document.getElementById(`rscore-${uid}`).textContent = `${correct} / ${qs.length}`;
+  document.getElementById(`rmsg-${uid}`).textContent = msg;
+  document.getElementById(`result-${uid}`).classList.add('show');
+
+  updateGlobalScore();
+}
+
+function retryQuiz(uid) {
+  quizSubmitted[uid] = false;
+  quizAnswers[uid] = {};
+  delete scores[uid];
+  initQuiz(uid);
+  updateGlobalScore();
+}
+
+function updateGlobalScore() {
+  const vals = Object.values(scores);
+  if(vals.length === 0) { document.getElementById('globalScore').textContent = '—'; return; }
+  const avg = Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  document.getElementById('globalScore').textContent = avg + '%';
+  document.getElementById('globalScore').style.background = avg >= 70 ? 'rgba(22,163,74,0.3)' : avg >= 50 ? 'rgba(245,158,11,0.3)' : 'rgba(220,38,38,0.2)';
+}
+</script>
+</body>
+</html>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registered'))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  showInstallBanner();
+});
+
+function showInstallBanner() {
+  if (document.getElementById('install-banner')) return;
+  const style = document.createElement('style');
+  style.textContent = '@keyframes slideUp { from { transform: translateX(-50%) translateY(80px); opacity:0; } to { transform: translateX(-50%) translateY(0); opacity:1; } }';
+  document.head.appendChild(style);
+  const banner = document.createElement('div');
+  banner.id = 'install-banner';
+  banner.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a7a4a;color:white;padding:14px 24px;border-radius:99px;font-family:Cairo,sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;z-index:9999;box-shadow:0 4px 20px rgba(26,122,74,0.4);display:flex;align-items:center;gap:10px;animation:slideUp 0.4s ease;white-space:nowrap;';
+  banner.innerHTML = '📲 ثبّت التطبيق على تيليفونك &nbsp;<span id="close-banner" style="opacity:0.7;font-size:1rem;padding:0 4px">✕</span>';
+  document.getElementById('close-banner') && document.getElementById('close-banner').addEventListener('click', () => banner.remove());
+  banner.addEventListener('click', (e) => {
+    if (e.target.id === 'close-banner') { banner.remove(); return; }
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => { banner.remove(); deferredPrompt = null; });
+    }
+  });
+  document.body.appendChild(banner);
+}
+</script>
